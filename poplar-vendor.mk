@@ -927,7 +927,6 @@ PRODUCT_PACKAGES += \
     libcameracustom.eis \
     libcameracustom \
     libchromanr \
-    libclang_rt.ubsan_standalone-aarch64-android \
     libcmdl_ndk.mtk.vndk \
     libcodec2_soft_ac4dec \
     libcodec2_soft_ddpdec \

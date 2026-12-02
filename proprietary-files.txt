@@ -557,7 +557,6 @@
 -vendor/lib64/libcameracustom.eis.so;DISABLE_CHECKELF
 -vendor/lib64/libcameracustom.so;DISABLE_CHECKELF
 -vendor/lib64/libchromanr.so;DISABLE_CHECKELF
--vendor/lib64/libclang_rt.ubsan_standalone-aarch64-android.so;DISABLE_CHECKELF
 -vendor/lib64/libcmdl_ndk.mtk.vndk.so;DISABLE_CHECKELF
 -vendor/lib64/libcodec2_soft_ac4dec.so;DISABLE_CHECKELF
 -vendor/lib64/libcodec2_soft_ddpdec.so;DISABLE_CHECKELF
