@@ -342,7 +342,7 @@ LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_CHECK_ELF_FILES := false
 LOCAL_STRIP_MODULE := false
 LOCAL_VENDOR_MODULE := true
-LOCAL_VINTF_FRAGMENTS := proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml
+LOCAL_VINTF_FRAGMENTS := proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal-mtk.xml
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)

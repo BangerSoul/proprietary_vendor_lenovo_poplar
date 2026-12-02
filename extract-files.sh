@@ -321,7 +321,7 @@ PY
 # pointing at the old section numbers.  ld.lld validates that field, so unpatched
 # blobs fail at runtime with "cannot locate symbol _ZN7android...".  Recompute it.
 echo "Updating Stock init service path for Soong-safe multihal binary..."
-MULTIHAL_RC="${MY_DIR}/proprietary/vendor/etc/init/android.hardware.sensors-service-multihal.rc"
+MULTIHAL_RC="${MY_DIR}/proprietary/vendor/etc/init/android.hardware.sensors-service-multihal-mtk.rc"
 if [ -f "${MULTIHAL_RC}" ]; then
     sed -i 's|/vendor/bin/hw/android\.hardware\.sensors-service\.multihal$|/vendor/bin/hw/android.hardware.sensors-service.multihal.mtk|' "${MULTIHAL_RC}"
 fi
