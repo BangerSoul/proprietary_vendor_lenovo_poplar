@@ -256,6 +256,7 @@ if [ -f "${PROPLIST}" ]; then
                     [ "${PKG_STEM[$MOD_NAME]:-false}" = "true" ] && echo "LOCAL_MODULE_STEM := ${MOD_NAME}"
                     [ -n "${PKG_REL[$MOD_NAME]:-}" ] && echo "LOCAL_MODULE_RELATIVE_PATH := ${PKG_REL[$MOD_NAME]}"
                     [ "${PKG_NO_ELF[$MOD_NAME]:-false}" = "true" ] && echo "LOCAL_CHECK_ELF_FILES := false"
+                    echo "LOCAL_STRIP_MODULE := false"
                     echo "LOCAL_VENDOR_MODULE := true"
                 elif [ "${PKG_TYPE[$MOD_NAME]}" = "APEX" ]; then
                     echo "LOCAL_SRC_FILES := ${PKG_SRC_SINGLE[$MOD_NAME]}"
@@ -277,6 +278,7 @@ if [ -f "${PROPLIST}" ]; then
                     fi
                     [ -n "${PKG_REL[$MOD_NAME]:-}" ] && echo "LOCAL_MODULE_RELATIVE_PATH := ${PKG_REL[$MOD_NAME]}"
                     [ "${PKG_NO_ELF[$MOD_NAME]:-false}" = "true" ] && echo "LOCAL_CHECK_ELF_FILES := false"
+                    echo "LOCAL_STRIP_MODULE := false"
                     echo "LOCAL_VENDOR_MODULE := true"
                 fi
                 if [ -n "${PKG_VINTF[$MOD_NAME]:-}" ]; then

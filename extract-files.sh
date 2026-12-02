@@ -320,8 +320,20 @@ PY
 # .dynstr (every --replace-needed with a longer library name), but leaves st_shndx
 # pointing at the old section numbers.  ld.lld validates that field, so unpatched
 # blobs fail at runtime with "cannot locate symbol _ZN7android...".  Recompute it.
+echo "Updating Stock init service path for Soong-safe multihal binary..."
+MULTIHAL_RC="${MY_DIR}/proprietary/vendor/etc/init/android.hardware.sensors-service-multihal.rc"
+if [ -f "${MULTIHAL_RC}" ]; then
+    sed -i 's|/vendor/bin/hw/android\.hardware\.sensors-service\.multihal$|/vendor/bin/hw/android.hardware.sensors-service.multihal.mtk|' "${MULTIHAL_RC}"
+fi
+
 echo "Repairing st_shndx on extracted ELFs (patchelf section relayout)..."
-python3 "${MY_DIR}/tools/elf_shndx_repair.py" "${MY_DIR}/proprietary"
+# Run per Android ELF tree so TrustZone TEE .ta binaries under thh/ta/ remain byte-identical to Stock.
+for elf_dir in \
+    "${MY_DIR}/proprietary/vendor/bin" \
+    "${MY_DIR}/proprietary/vendor/lib" \
+    "${MY_DIR}/proprietary/vendor/lib64"; do
+    [ -d "${elf_dir}" ] && python3 "${MY_DIR}/tools/elf_shndx_repair.py" "${elf_dir}"
+done
 
 # Report the TEEI TA payload and init start ordering. A missing TA leaves the
 # kernel boot_decryto_lock held and deadlocks Beanpod keymaster at first use,

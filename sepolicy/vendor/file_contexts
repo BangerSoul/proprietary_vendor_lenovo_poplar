@@ -3,8 +3,22 @@
 # Stock HAL services
 /vendor/bin/hw/android\.hardware\.audio\.service-aidl\.mediatek          u:object_r:hal_audio_default_exec:s0
 /vendor/bin/hw/android\.hardware\.bluetooth-service-mediatek             u:object_r:mtk_hal_bluetooth_exec:s0
+/vendor/bin/hw/android\.hardware\.boot-service\.mtk                        u:object_r:hal_bootctl_default_exec:s0
 /vendor/bin/hw/android\.hardware\.gatekeeper-service\.beanpod            u:object_r:hal_gatekeeper_default_exec:s0
-/vendor/bin/hw/android\.hardware\.keymaster@4\.1-service\.beanpod        u:object_r:hal_keymint_default_exec:s0
+/vendor/bin/hw/android\.hardware\.keymaster@4\.1-service\.beanpod        u:object_r:hal_keymaster_default_exec:s0
+/vendor/bin/hw/android\.hardware\.sensors-service\.multihal(\.mtk)?        u:object_r:hal_sensors_default_exec:s0
+/vendor/lib(64)?/libbase_stk\.so                                         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libcutils_stk\.so                                       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libdmabufheap_stk\.so                                   u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libmml\.so                                              u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libpq_sec\.so                                           u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libpng_stk\.so                                          u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libxml2_stk\.so                                         u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libbinder_stk\.so                                       u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libfmq_stk\.so                                          u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libpower_stk\.so                                        u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/libprocessgroup_stk\.so                                 u:object_r:same_process_hal_file:s0
+/vendor/lib(64)?/android\.system\.suspend-V1-ndk_stk\.so                 u:object_r:same_process_hal_file:s0
 /vendor/bin/hw/android\.hardware\.gnss-service\.mediatek                 u:object_r:mtk_hal_gnss_exec:s0
 /vendor/bin/hw/android\.hardware\.graphics\.allocator-V2-service-mediatek u:object_r:hal_graphics_allocator_default_exec:s0
 /vendor/bin/hw/android\.hardware\.graphics\.composer@3\.3-service        u:object_r:hal_graphics_composer_default_exec:s0

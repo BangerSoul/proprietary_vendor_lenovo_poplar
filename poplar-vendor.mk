@@ -11,6 +11,7 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/arm.mali.platform-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/arm.mali.platform-mediatek.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.audio.service-aidl.mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.audio.service-aidl.mediatek.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.bluetooth-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.bluetooth-service-mediatek.rc \
+    vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.boot-service.mtk.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.boot-service.mtk.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.gatekeeper-service.beanpod.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gatekeeper-service.beanpod.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.gnss-service.mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.gnss-service.mediatek.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc \
@@ -18,6 +19,7 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.keymaster@4.1-service.beanpod.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.media.c2-mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.media.c2-mediatek.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc \
+    vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.sensors-service-multihal.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.sensors-service-multihal.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.usb-aidl-service.mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb-aidl-service.mediatek.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/android.hardware.usb.gadget-aidl-service.mediatek.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb.gadget-aidl-service.mediatek.rc \
     vendor/lenovo/poplar/proprietary/vendor/etc/init/camerahalserver.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/camerahalserver.rc \
@@ -381,6 +383,7 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/poplar/proprietary/vendor/etc/aurisys_config_rv.xml:$(TARGET_COPY_OUT_VENDOR)/etc/aurisys_config_rv.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/bluetooth_offload_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_offload_audio_policy_configuration.xml \
+    vendor/lenovo/poplar/proprietary/vendor/etc/cgroups.json:$(TARGET_COPY_OUT_VENDOR)/etc/cgroups.json \
     vendor/lenovo/poplar/proprietary/vendor/etc/command.csv:$(TARGET_COPY_OUT_VENDOR)/etc/command.csv \
     vendor/lenovo/poplar/proprietary/vendor/etc/dax_sun_media_codecs_vendor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/dax_sun_media_codecs_vendor.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
@@ -508,6 +511,7 @@ PRODUCT_PACKAGES += \
     fuelgauged_nvram \
     android.hardware.audio.service-aidl.mediatek \
     android.hardware.bluetooth-service-mediatek \
+    android.hardware.boot-service.mtk \
     android.hardware.gatekeeper-service.beanpod \
     android.hardware.gnss-service.mediatek \
     android.hardware.graphics.allocator-V2-service-mediatek \
@@ -517,6 +521,7 @@ PRODUCT_PACKAGES += \
     android.hardware.media.c2-mediatek \
     android.hardware.memtrack-service.mediatek \
     android.hardware.neuralnetworks-shim-service-mtk-legacy \
+    android.hardware.sensors-service.multihal.mtk \
     android.hardware.usb-aidl-service.mediatekv1.0 \
     android.hardware.usb.gadget-aidl-service.mediatekv1.0 \
     camerahalserver \
@@ -592,10 +597,17 @@ PRODUCT_PACKAGES += \
     android.hidl.token@1.0-utils_stk \
     android.hidl.token@1.0_stk \
     android.media.audio.common.types-V3-ndk_stk \
+    android.hardware.sensors-V2-ndk_stk \
+    android.hardware.sensors@1.0_stk \
+    android.hardware.sensors@2.0-ScopedWakelock_stk \
+    android.hardware.sensors@2.0_stk \
+    android.hardware.sensors@2.1_stk \
+    android.system.suspend-V1-ndk_stk \
     libaudio_aidl_conversion_common_ndk_stk \
     libaudioaidlcommon_stk \
     libaudioutils_stk \
     libavservices_minijail_stk \
+    libbase_stk \
     libbinder_stk \
     libcap_stk \
     libcodec2_stk \
@@ -607,29 +619,42 @@ PRODUCT_PACKAGES += \
     libcodec2_hidl_plugin_stk \
     libcodec2_soft_common_stk \
     libcodec2_vndk_stk \
+    libcrypto_stk \
+    libcutils_stk \
+    libdmabufheap_stk \
     libdrm_stk \
     libexpat_stk \
     libfmq_stk \
     libgralloctypes_stk \
     libhardware_stk \
+    libhardware_legacy_stk \
     libhidlbase_stk \
     libhidlmemory_stk \
     libhwbinder_stk \
     libion_stk \
     liblzma_stk \
+    libmedia_helper_stk \
     libminijail_stk \
     libnetutils_stk \
+    libpng_stk \
+    libpower_stk \
+    libprocessgroup_stk \
+    libprotobuf-cpp-full-21.12_stk \
+    libprotobuf-cpp-lite-21.12_stk \
     libsfplugin_ccodec_utils_stk \
     libspeexresampler_stk \
+    libssl_stk \
     libstagefright_aidl_bufferpool2_stk \
     libstagefright_bufferpool@2.0.1_stk \
     libstagefright_bufferqueue_helper_stk \
     libstagefright_foundation_stk \
+    libtinyxml2_stk \
     libui_stk \
     libunwindstack_stk \
     libutils_stk \
     libutilscallstack_stk \
     libvibratorutils_stk \
+    libxml2_stk \
     libz_stk \
     server_configurable_flags_stk \
     vendor.mediatek.hardware.mtkpower@1.0_stk \
@@ -648,6 +673,9 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-V4-ndk_stk \
     android.hardware.bluetooth.audio@2.0_stk \
     android.hardware.bluetooth.audio@2.1_stk \
+    android.hardware.boot-V1-ndk_stk \
+    android.hardware.boot@1.0_stk \
+    android.hardware.boot@1.1_stk \
     android.hardware.camera.common-V1-ndk_stk \
     android.hardware.camera.common-V2-ndk_stk \
     android.hardware.camera.common@1.0_stk \
@@ -692,7 +720,6 @@ PRODUCT_PACKAGES += \
     libdumpstateutil_stk \
     libexif_stk \
     libflatbuffers-cpp_stk \
-    libhardware_legacy_stk \
     libhidltransport_stk \
     libjsoncpp_stk \
     libkeymaster4_stk \
@@ -701,10 +728,10 @@ PRODUCT_PACKAGES += \
     libkeymaster4support_stk \
     libkeymaster_messages_stk \
     libkeymaster_portable_stk \
-    libmedia_helper_stk \
     libmediautils_vendor_stk \
     libmemunreachable_stk \
     libnbaio_mono_stk \
+    libnl_stk \
     libpcap_stk \
     libpuresoftkeymasterdevice_stk \
     libsensorndkbridge_stk \
@@ -715,7 +742,6 @@ PRODUCT_PACKAGES += \
     libtinyalsa_stk \
     libtinyalsav2_stk \
     libtinycompress_stk \
-    libtinyxml2_stk \
     libtrusty_stk \
     AVCSecureVdecCA \
     VP9SecureVdecCA \
