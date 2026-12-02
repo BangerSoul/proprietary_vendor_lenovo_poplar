@@ -284,3 +284,87 @@ cc_prebuilt_library_shared {
     prefer: true,
     soc_specific: true,
 }
+
+install_symlink {
+    name: "libdpframework_symlink32",
+    vendor: true,
+    installed_location: "lib/libdpframework.so",
+    symlink_target: "mt6768/libdpframework.so",
+}
+
+install_symlink {
+    name: "libdpframework_symlink64",
+    vendor: true,
+    installed_location: "lib64/libdpframework.so",
+    symlink_target: "mt6768/libdpframework.so",
+}
+
+install_symlink {
+    name: "libmmagent_symlink64",
+    vendor: true,
+    installed_location: "lib64/libmmagent.so",
+    symlink_target: "mt6768/libmmagent.so",
+}
+
+install_symlink {
+    name: "libmml_symlink32",
+    vendor: true,
+    installed_location: "lib/libmml.so",
+    symlink_target: "mt6768/libmml.so",
+}
+
+install_symlink {
+    name: "libmml_symlink64",
+    vendor: true,
+    installed_location: "lib64/libmml.so",
+    symlink_target: "mt6768/libmml.so",
+}
+
+install_symlink {
+    name: "libmtk_drvb_symlink32",
+    vendor: true,
+    installed_location: "lib/libmtk_drvb.so",
+    symlink_target: "mt6768/libmtk_drvb.so",
+}
+
+install_symlink {
+    name: "libmtk_drvb_symlink64",
+    vendor: true,
+    installed_location: "lib64/libmtk_drvb.so",
+    symlink_target: "mt6768/libmtk_drvb.so",
+}
+
+install_symlink {
+    name: "libneuron_adapter_mgvi_symlink64",
+    vendor: true,
+    installed_location: "lib64/libneuron_adapter_mgvi.so",
+    symlink_target: "mt6768/libneuron_adapter_mgvi.so",
+}
+
+install_symlink {
+    name: "libpq_sec_symlink32",
+    vendor: true,
+    installed_location: "lib/libpq_sec.so",
+    symlink_target: "mt6768/libpq_sec.so",
+}
+
+install_symlink {
+    name: "libpq_sec_symlink64",
+    vendor: true,
+    installed_location: "lib64/libpq_sec.so",
+    symlink_target: "mt6768/libpq_sec.so",
+}
+
+install_symlink {
+    name: "libpqparamparser_symlink32",
+    vendor: true,
+    installed_location: "lib/libpqparamparser.so",
+    symlink_target: "mt6768/libpqparamparser.so",
+}
+
+install_symlink {
+    name: "libpqparamparser_symlink64",
+    vendor: true,
+    installed_location: "lib64/libpqparamparser.so",
+    symlink_target: "mt6768/libpqparamparser.so",
+}

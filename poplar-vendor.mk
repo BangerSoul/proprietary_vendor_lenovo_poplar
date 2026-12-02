@@ -104,10 +104,6 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/poplar/proprietary/vendor/etc/aee-commit:$(TARGET_COPY_OUT_VENDOR)/etc/aee-commit \
     vendor/lenovo/poplar/proprietary/vendor/etc/aee-config:$(TARGET_COPY_OUT_VENDOR)/etc/aee-config \
     vendor/lenovo/poplar/proprietary/vendor/etc/aidl/hfp/hfp_codec_capabilities.xml:$(TARGET_COPY_OUT_VENDOR)/etc/aidl/hfp/hfp_codec_capabilities.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/aidl/le_audio/aidl_audio_set_configurations.bfbs:$(TARGET_COPY_OUT_VENDOR)/etc/aidl/le_audio/aidl_audio_set_configurations.bfbs \
-    vendor/lenovo/poplar/proprietary/vendor/etc/aidl/le_audio/aidl_audio_set_configurations.json:$(TARGET_COPY_OUT_VENDOR)/etc/aidl/le_audio/aidl_audio_set_configurations.json \
-    vendor/lenovo/poplar/proprietary/vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.bfbs:$(TARGET_COPY_OUT_VENDOR)/etc/aidl/le_audio/aidl_audio_set_scenarios.bfbs \
-    vendor/lenovo/poplar/proprietary/vendor/etc/aidl/le_audio/aidl_audio_set_scenarios.json:$(TARGET_COPY_OUT_VENDOR)/etc/aidl/le_audio/aidl_audio_set_scenarios.json \
     vendor/lenovo/poplar/proprietary/vendor/etc/apdb/APDB_MT6768_S01__W2534:$(TARGET_COPY_OUT_VENDOR)/etc/apdb/APDB_MT6768_S01__W2534 \
     vendor/lenovo/poplar/proprietary/vendor/etc/apdb/APDB_MT6768_S01__W2534_ENUM:$(TARGET_COPY_OUT_VENDOR)/etc/apdb/APDB_MT6768_S01__W2534_ENUM \
     vendor/lenovo/poplar/proprietary/vendor/etc/armnn_app.config:$(TARGET_COPY_OUT_VENDOR)/etc/armnn_app.config \
@@ -405,22 +401,11 @@ PRODUCT_COPY_FILES += \
     vendor/lenovo/poplar/proprietary/vendor/etc/pc_ss_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/pc_ss_config.json \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.camera.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.hardware_keystore.km41.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.hardware_keystore.km41.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.microphone.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.microphone.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.opengles.aep.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.opengles.aep.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.sensor.accelerometer.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.accelerometer.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.sensor.light.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.light.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.sensor.proximity.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.sensor.stepcounter.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepcounter.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.sensor.stepdetector.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.prebuilt.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.vulkan.compute-0.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.compute-0.prebuilt.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.vulkan.level-1.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level-1.prebuilt.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.vulkan.version-1_3.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version-1_3.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.hardware.wifi.passpoint.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.software.ipsec_tunnels.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.software.opengles.deqp.level-2024-03-01.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.opengles.deqp.level-2024-03-01.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.software.verified_boot.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.prebuilt.xml \
-    vendor/lenovo/poplar/proprietary/vendor/etc/permissions/android.software.vulkan.deqp.level-2024-03-01.prebuilt.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level-2024-03-01.prebuilt.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/permissions/com.mediatek.hardware.vow.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/com.mediatek.hardware.vow.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/power_app_cfg.xml:$(TARGET_COPY_OUT_VENDOR)/etc/power_app_cfg.xml \
     vendor/lenovo/poplar/proprietary/vendor/etc/powercontable.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powercontable.xml \
@@ -789,10 +774,20 @@ PRODUCT_PACKAGES += \
     libvp9dec_sa.ca7 \
     libvpudv3a_vcodec \
     libdpframework \
+    libdpframework_symlink64 \
+    libdpframework_symlink32 \
     libmml \
+    libmml_symlink64 \
+    libmml_symlink32 \
     libmtk_drvb \
+    libmtk_drvb_symlink64 \
+    libmtk_drvb_symlink32 \
     libpq_sec \
+    libpq_sec_symlink64 \
+    libpq_sec_symlink32 \
     libpqparamparser \
+    libpqparamparser_symlink64 \
+    libpqparamparser_symlink32 \
     libaecsw_mtk \
     libagc1sw_mtk \
     libagc2sw_mtk \
@@ -1075,7 +1070,9 @@ PRODUCT_PACKAGES += \
     libvals \
     libwifi-hal-mtk \
     libmmagent \
+    libmmagent_symlink64 \
     libneuron_adapter_mgvi \
+    libneuron_adapter_mgvi_symlink64 \
     mtk_lbs_service-impl \
     libmtkcam_streaminfo_plugin-p1stt \
     sc520cs_sunwin_mipi_raw_IdxMgr \

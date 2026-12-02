@@ -206,15 +206,29 @@ if [ -f "${PROPLIST}" ]; then
 
     PKG_COUNT=${#PKG_ENTRIES[@]}
     if [ ${PKG_COUNT} -gt 0 ]; then
-        echo "" >>"${PRODUCTMK}"
-        echo "PRODUCT_PACKAGES += \\" >>"${PRODUCTMK}"
+        declare -a ALL_PKGS
         for ((i=0; i<PKG_COUNT; i++)); do
             MOD_NAME="${PKG_ENTRIES[$i]}"
-            if [ $i -lt $((PKG_COUNT - 1)) ]; then
-                echo "    ${MOD_NAME} \\" >>"${PRODUCTMK}"
-            else
-                echo "    ${MOD_NAME}" >>"${PRODUCTMK}"
+            ALL_PKGS+=("${MOD_NAME}")
+            if [ -n "${PKG_SYMLINK_MT6768[$MOD_NAME]:-}" ]; then
+                [ -n "${PKG_SRC64[$MOD_NAME]:-}" ] && ALL_PKGS+=("${MOD_NAME}_symlink64")
+                [ -n "${PKG_SRC32[$MOD_NAME]:-}" ] && ALL_PKGS+=("${MOD_NAME}_symlink32")
             fi
+        done
+
+        echo "" >>"${PRODUCTMK}"
+        echo "PRODUCT_PACKAGES += \\" >>"${PRODUCTMK}"
+        ALL_COUNT=${#ALL_PKGS[@]}
+        for ((i=0; i<ALL_COUNT; i++)); do
+            if [ $i -lt $((ALL_COUNT - 1)) ]; then
+                echo "    ${ALL_PKGS[$i]} \\" >>"${PRODUCTMK}"
+            else
+                echo "    ${ALL_PKGS[$i]}" >>"${PRODUCTMK}"
+            fi
+        done
+
+        for ((i=0; i<PKG_COUNT; i++)); do
+            MOD_NAME="${PKG_ENTRIES[$i]}"
 
             if [ "${PKG_ANDROID_BP[$MOD_NAME]:-false}" = "true" ]; then
                 continue
@@ -242,10 +256,6 @@ if [ -f "${PROPLIST}" ]; then
                     [ "${PKG_STEM[$MOD_NAME]:-false}" = "true" ] && echo "LOCAL_MODULE_STEM := ${MOD_NAME}"
                     [ -n "${PKG_REL[$MOD_NAME]:-}" ] && echo "LOCAL_MODULE_RELATIVE_PATH := ${PKG_REL[$MOD_NAME]}"
                     [ "${PKG_NO_ELF[$MOD_NAME]:-false}" = "true" ] && echo "LOCAL_CHECK_ELF_FILES := false"
-                    if [ -n "${PKG_SYMLINK_MT6768[$MOD_NAME]:-}" ]; then
-                        SYM_BASE="${PKG_SYMLINK_MT6768[$MOD_NAME]}"
-                        echo "LOCAL_POST_INSTALL_CMD := ln -sf mt6768/${SYM_BASE} \$\$(dirname \$\$(dirname \$\$@))/${SYM_BASE}"
-                    fi
                     echo "LOCAL_VENDOR_MODULE := true"
                 elif [ "${PKG_TYPE[$MOD_NAME]}" = "APEX" ]; then
                     echo "LOCAL_SRC_FILES := ${PKG_SRC_SINGLE[$MOD_NAME]}"

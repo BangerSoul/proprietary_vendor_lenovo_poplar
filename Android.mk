@@ -161,7 +161,7 @@ LOCAL_MULTILIB := 64
 LOCAL_MODULE_RELATIVE_PATH := hw
 LOCAL_CHECK_ELF_FILES := false
 LOCAL_VENDOR_MODULE := true
-LOCAL_VINTF_FRAGMENTS := proprietary/vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.xml proprietary/vendor/etc/vintf/manifest/android.hardware.audio.effect.service-aidl.xml proprietary/vendor/etc/vintf/manifest/bluetooth_audio.xml
+LOCAL_VINTF_FRAGMENTS := proprietary/vendor/etc/vintf/manifest/android.hardware.audio.service-aidl.xml proprietary/vendor/etc/vintf/manifest/android.hardware.audio.effect.service-aidl.xml proprietary/vendor/etc/vintf/manifest/bluetooth_audio-mediatek.xml
 include $(BUILD_PREBUILT)
 
 include $(CLEAR_VARS)
@@ -3603,7 +3603,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libdpframework.so $$(dirname $$(dirname $$@))/libdpframework.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
@@ -3618,7 +3617,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libmml.so $$(dirname $$(dirname $$@))/libmml.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
@@ -3633,7 +3631,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libmtk_drvb.so $$(dirname $$(dirname $$@))/libmtk_drvb.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
@@ -3648,7 +3645,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libpq_sec.so $$(dirname $$(dirname $$@))/libpq_sec.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
@@ -3663,7 +3659,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libpqparamparser.so $$(dirname $$(dirname $$@))/libpqparamparser.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
@@ -7093,7 +7088,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libmmagent.so $$(dirname $$(dirname $$@))/libmmagent.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
@@ -7107,7 +7101,6 @@ LOCAL_MODULE_CLASS := SHARED_LIBRARIES
 LOCAL_MODULE_SUFFIX := .so
 LOCAL_MODULE_RELATIVE_PATH := mt6768
 LOCAL_CHECK_ELF_FILES := false
-LOCAL_POST_INSTALL_CMD := ln -sf mt6768/libneuron_adapter_mgvi.so $$(dirname $$(dirname $$@))/libneuron_adapter_mgvi.so
 LOCAL_VENDOR_MODULE := true
 include $(BUILD_PREBUILT)
 
