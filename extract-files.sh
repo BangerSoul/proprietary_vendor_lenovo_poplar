@@ -323,4 +323,10 @@ PY
 echo "Repairing st_shndx on extracted ELFs (patchelf section relayout)..."
 python3 "${MY_DIR}/tools/elf_shndx_repair.py" "${MY_DIR}/proprietary"
 
+# Report the TEEI TA payload and init start ordering. A missing TA leaves the
+# kernel boot_decryto_lock held and deadlocks Beanpod keymaster at first use,
+# which shows up on device as a boot that simply stops.
+echo "Auditing TEEI TA payload and init ordering..."
+python3 "${MY_DIR}/tools/teei_ta_check.py" "${MY_DIR}" || true
+
 "${MY_DIR}/setup-makefiles.sh"

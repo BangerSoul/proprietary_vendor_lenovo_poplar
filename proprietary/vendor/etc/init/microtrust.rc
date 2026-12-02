@@ -185,8 +185,15 @@ on property:vold.decrypt=trigger_restart_framework
     restorecon_recursive /data/vendor/thh
     write /proc/bootprof "start teei cfg end (on trigger_restart_framework)"
 
-on post-fs
-    # Set /mnt/vendor/persist/rpmb
+on fs
+    # Virtual RPMB backing store. teei_daemon must find /mnt/vendor/persist/rpmb
+    # already present when it opens /dev/tz_vfs: if it is missing the daemon
+    # falls back to "open virtual rpmb failed, wait for FDE done", which can
+    # never be satisfied on FBE (vold needs keymaster, keymaster needs teei).
+    # persist is mounted by init.mt8786.rc's "mount_all --early" in its own
+    # "on fs" block, which init.rc imports before it parses /vendor/etc/init.
+    # This block used to run at "on post-fs", i.e. after the daemon start below.
+    write /proc/bootprof "teei: vRPMB setup (on fs)"
     chown system system /mnt/vendor/persist
     chmod 0771 /mnt/vendor/persist
     restorecon_recursive /mnt/vendor/persist
@@ -205,8 +212,8 @@ on post-fs
     chown system system /vendor/persist/rpmb
     restorecon_recursive /persist
     restorecon_recursive /vendor/persist
+    write /proc/bootprof "teei: vRPMB ready (on fs)"
 
-on fs
     chmod 0660 /dev/teei_client
     chown system system /dev/teei_client
     chmod 0660 /dev/teei_config
@@ -230,9 +237,16 @@ on fs
     chown system system /dev/emmcrpmb0
     chown system system /dev/utr_tui
     chmod 0660 /dev/utr_tui
+    # isee.ko is loaded by first-stage init from the vendor ramdisk; the rest
+    # of the TEE chain (gz_tz_system.ko in vendor_dlkm) is loaded by insmod_sh
+    # at early-init and announced through vendor.all.modules.ready. Do not open
+    # /dev/tz_vfs before that property is set.
+    wait_for_prop vendor.all.modules.ready 1
     write /proc/bootprof "start teei_daemon (on fs)"
+    write /dev/kmsg "teei: starting teei_daemon (keymaster boot_decrypt_lock is now waiting)"
     start teei_daemon
     write /proc/bootprof "start teei_daemon end (on fs)"
+    write /dev/kmsg "teei: teei_daemon start requested"
 
 on property:vendor.crypto.fake_encrypt=1 && property:vold.post_fs_data_done=1
     setprop vendor.soter.teei.crypto.state unencrypted
