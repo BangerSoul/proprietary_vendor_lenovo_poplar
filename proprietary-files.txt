@@ -316,6 +316,8 @@
 -vendor/lib64/libstagefright_bufferqueue_helper.so:vendor/lib64/libstagefright_bufferqueue_helper_stk.so;DISABLE_CHECKELF
 -vendor/lib64/libstagefright_foundation.so:vendor/lib64/libstagefright_foundation_stk.so;DISABLE_CHECKELF
 -vendor/lib64/libsysutils.so:vendor/lib64/libsysutils_stk.so;DISABLE_CHECKELF
+# UBSan runtime required by Stock libtinyalsav2 (hard DT_NEEDED, 6 __ubsan_* imports)
+-vendor/lib64/libclang_rt.ubsan_standalone-aarch64-android.so:vendor/lib64/libclang_rt.ubsan_standalone-aarch64-android_stk.so;DISABLE_CHECKELF
 -vendor/lib64/libtinyalsa.so:vendor/lib64/libtinyalsa_stk.so;DISABLE_CHECKELF
 -vendor/lib64/libtinyalsav2.so:vendor/lib64/libtinyalsav2_stk.so;DISABLE_CHECKELF
 -vendor/lib64/libtinycompress.so:vendor/lib64/libtinycompress_stk.so;DISABLE_CHECKELF

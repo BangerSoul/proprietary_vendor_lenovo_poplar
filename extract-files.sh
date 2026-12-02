@@ -316,4 +316,11 @@ for p, ei_class in sorted(elfs):
 print(f"Patched {len(elfs)} ELFs: {soname_set} SONAMEs set, {needed_patched} ELFs updated via patchelf.")
 PY
 
+# patchelf relocates .dynsym/.dynstr and renumbers sections whenever it has to grow
+# .dynstr (every --replace-needed with a longer library name), but leaves st_shndx
+# pointing at the old section numbers.  ld.lld validates that field, so unpatched
+# blobs fail at runtime with "cannot locate symbol _ZN7android...".  Recompute it.
+echo "Repairing st_shndx on extracted ELFs (patchelf section relayout)..."
+python3 "${MY_DIR}/tools/elf_shndx_repair.py" "${MY_DIR}/proprietary"
+
 "${MY_DIR}/setup-makefiles.sh"

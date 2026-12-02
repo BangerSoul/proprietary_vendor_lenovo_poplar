@@ -701,6 +701,7 @@ PRODUCT_PACKAGES += \
     libsoft_attestation_cert_stk \
     libsqlite_stk \
     libsysutils_stk \
+    libclang_rt.ubsan_standalone-aarch64-android_stk \
     libtinyalsa_stk \
     libtinyalsav2_stk \
     libtinycompress_stk \
