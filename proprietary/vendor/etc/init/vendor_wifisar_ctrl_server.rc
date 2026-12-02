@@ -1,0 +1,7 @@
+## add for wifisar
+service wifisar_ctrl_server /vendor/bin/wifisar_ctrl "${sys.wifisar.scenario}"
+    user root
+    group root
+    disabled
+    oneshot
+

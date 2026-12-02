@@ -22,7 +22,8 @@ on early-init
     write /proc/bootprof "INIT:early-init"
 
     # initialize vendor.all.modules.ready to 1 here to prevent NOT GKI project blocked
-    setprop vendor.all.modules.ready 1
+    # Disabled for GKI DLKM bringup: init.mtkgki.rc insmod_sh owns vendor.all.modules.ready
+    # setprop vendor.all.modules.ready 1
     # boot perf. tune
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
