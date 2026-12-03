@@ -28,6 +28,16 @@ import sys
 SHT_SYMTAB = 2
 SHT_DYNSYM = 11
 SHT_NOBITS = 8
+SHT_RELR = 19
+SHT_ANDROID_RELR = 0x6FFFFF00
+
+PT_DYNAMIC = 2
+
+DT_NULL = 0
+DT_RELRSZ = 35
+DT_RELR = 36
+DT_ANDROID_RELR = 0x6FFFE000
+DT_ANDROID_RELRSZ = 0x6FFFE001
 
 SHF_WRITE = 0x1
 SHF_ALLOC = 0x2
@@ -160,6 +170,58 @@ def symtab_entries(elf, sec):
     return out
 
 
+def find_relr_dyn_fixes(elf, names, verbose, path, log):
+    """Return list of (val_off, new_val) to align DT_RELR/DT_RELRSZ with .relr.dyn."""
+    relr_sec = None
+    for s in elf.sections:
+        if not (s["flags"] & SHF_ALLOC) or s["size"] == 0:
+            continue
+        if s["type"] in (SHT_RELR, SHT_ANDROID_RELR) or names.get(s["idx"]) in (".relr.dyn", ".android.relr.dyn"):
+            relr_sec = s
+            break
+    if relr_sec is None:
+        return []
+
+    dyn_ph = None
+    for i in range(elf.e_phnum):
+        off = elf.e_phoff + i * elf.e_phentsize
+        if off + elf.e_phentsize > len(elf.data):
+            break
+        ptype, = struct.unpack_from("<I", elf.data, off)
+        if ptype == PT_DYNAMIC:
+            if elf.is64:
+                poff, _pvaddr, _ppaddr, pfilesz = struct.unpack_from("<QQQQ", elf.data, off + 8)
+            else:
+                poff, _pvaddr, _ppaddr, pfilesz = struct.unpack_from("<IIII", elf.data, off + 4)
+            dyn_ph = (poff, pfilesz)
+            break
+    if dyn_ph is None:
+        return []
+
+    d_start, d_size = dyn_ph
+    entsize = 16 if elf.is64 else 8
+    d_end = min(d_start + d_size, len(elf.data))
+    fixes = []
+    for off in range(d_start, d_end - entsize + 1, entsize):
+        if elf.is64:
+            tag, val = struct.unpack_from("<QQ", elf.data, off)
+            val_off = off + 8
+        else:
+            tag, val = struct.unpack_from("<II", elf.data, off)
+            val_off = off + 4
+        if tag == DT_NULL:
+            break
+        if tag in (DT_RELR, DT_ANDROID_RELR) and val != relr_sec["addr"]:
+            if verbose:
+                log(f"    {os.path.basename(path)}: DT_RELR(0x{tag:x}) 0x{val:x} -> 0x{relr_sec['addr']:x}")
+            fixes.append((val_off, relr_sec["addr"]))
+        elif tag in (DT_RELRSZ, DT_ANDROID_RELRSZ) and val != relr_sec["size"]:
+            if verbose:
+                log(f"    {os.path.basename(path)}: DT_RELRSZ(0x{tag:x}) 0x{val:x} -> 0x{relr_sec['size']:x}")
+            fixes.append((val_off, relr_sec["size"]))
+    return fixes
+
+
 def process(path, dry_run, verbose, log):
     with open(path, "rb") as f:
         data = bytearray(f.read())
@@ -167,6 +229,10 @@ def process(path, dry_run, verbose, log):
         elf = Elf(bytes(data))
     except ValueError:
         return None
+    # Signed TEE Trusted Application payloads (.ta) are never rewritten by patchelf;
+    # modifying even a symbol table byte invalidates their cryptographic signature.
+    if path.endswith(".ta"):
+        return 0
     # Relocatable objects (kernel modules, .o) legitimately use section-relative
     # st_shndx/st_value; there is nothing to repair and no relayout to detect.
     if elf.e_type == 1:
@@ -194,7 +260,9 @@ def process(path, dry_run, verbose, log):
                     f"{old_name}[{shndx}] -> {names.get(want, '?')}[{want}]")
             fixes.append((sym["entry_off"], want))
 
-    if not fixes:
+    relr_fixes = find_relr_dyn_fixes(elf, names, verbose, path, log)
+    total = len(fixes) + len(relr_fixes)
+    if not total:
         return 0
     if not dry_run:
         for entry_off, want in fixes:
@@ -202,9 +270,14 @@ def process(path, dry_run, verbose, log):
                 struct.pack_into("<H", data, entry_off + 6, want)
             else:
                 struct.pack_into("<H", data, entry_off + 14, want)
+        for val_off, new_val in relr_fixes:
+            if elf.is64:
+                struct.pack_into("<Q", data, val_off, new_val)
+            else:
+                struct.pack_into("<I", data, val_off, new_val)
         with open(path, "wb") as f:
             f.write(data)
-    return len(fixes)
+    return total
 
 
 def main(argv):
